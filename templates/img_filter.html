@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Filters</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+      }
+
+      .container {
+        width: 100%;
+      }
+
+      /* Thanh header */
+      .header {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        background-color: #333;
+        color: white;
+        padding: 15px;
+        gap: 30px;
+      }
+
+      .header p {
+        margin: 0;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .menu {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px;
+      }
+
+      /* Sidebar trái */
+      .left {
+        width: 20%;
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .left p {
+        margin: 10px 0 5px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .left select,
+      .left input[type="range"] {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+
+      .left .value-label {
+        font-size: 13px;
+        color: #666;
+        text-align: right;
+        margin-bottom: 10px;
+      }
+
+      .right {
+        width: 75%;
+      }
+
+      /* Image upload area */
+      .image-area {
+        background: white;
+        border: 2px dashed #aaa;
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        transition: 0.3s;
+        width: 100%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .image-area:hover {
+        border-color: #6a1b9a;
+        background: #fafafa;
+      }
+
+      .image-area h2 {
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .image-area p {
+        margin-bottom: 15px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .image-area input[type="file"] {
+        margin: 15px 0;
+        padding: 10px;
+        background: #6a1b9a;
+        color: white;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+      }
+
+      .image-area input[type="file"]::-webkit-file-upload-button {
+        background: #8e24aa;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      /* Vùng hiển thị 2 ảnh */
+      .image-wrapper {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .image-box {
+        flex: 1;
+        text-align: center;
+      }
+
+      .image-box img {
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .middle-button {
+        flex: 0 0 auto;
+      }
+
+      .middle-button button {
+        background: #6a1b9a;
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .middle-button button:hover {
+        background: #9c27b0;
+      }
+
+      .actions {
+        margin-top: 20px;
+        display: none;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .actions button {
+        background: #6a1b9a;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .actions button:hover {
+        background: #9c27b0;
+      }
+
+      .actions a {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Thanh header -->
+      <div class="header">
+        <p>Home</p>
+        <p>Point Processing</p>
+        <p>Image Filters</p>
+        <p>Segmentation</p>
+      </div>
+
+      <!-- Menu -->
+      <div class="menu">
+        <div class="left">
+          <p>Image Filters</p>
+          <select id="menu_filters">
+            <option value="Blur">Blur</option>
+            <option value="Gaussian">Gaussian</option>
+            <option value="Median">Median</option>
+            <option value="Sharpen">Sharpen</option>
+            <option value="Sobel">Sobel</option>
+            <option value="Laplacian">Laplacian</option>
+            <option value="Canny">Canny</option>
+          </select>
+
+          <!-- Kernel slider -->
+          <p>Kernel</p>
+          <input type="range" id="kernel" min="1" max="15" step="1" value="3" />
+          <div class="value-label">
+            Giá trị: <span id="kernelValue">3</span>
+          </div>
+
+          <!-- Sigma slider -->
+          <p>Sigma</p>
+          <input
+            type="range"
+            id="sigma"
+            min="0"
+            max="10"
+            step="0.1"
+            value="1.0"
+          />
+          <div class="value-label">
+            Giá trị: <span id="sigmaValue">1.0</span>
+          </div>
+
+          <!-- Threshold slider -->
+          <p>Threshold</p>
+          <input
+            type="range"
+            id="threshold"
+            min="0"
+            max="255"
+            step="1"
+            value="128"
+          />
+          <div class="value-label">
+            Giá trị: <span id="thresholdValue">128</span>
+          </div>
+        </div>
+
+        <div class="right">
+          <section class="image-area">
+            <h2>Tải ảnh</h2>
+            <p>Kéo & Thả hoặc chọn ảnh từ máy</p>
+            <input type="file" id="upload" accept="image/*" />
+
+            <!-- Hiển thị 2 ảnh -->
+            <div class="image-wrapper" id="imageWrapper">
+              <div class="image-box">
+                <img id="previewLeft" alt="Ảnh gốc" />
+              </div>
+              <div class="middle-button">
+                <button id="changeBtn">Thay đổi</button>
+              </div>
+              <div class="image-box">
+                <img id="previewRight" alt="Ảnh đã chỉnh" />
+              </div>
+            </div>
+
+            <!-- Nút hành động -->
+            <div class="actions" id="actions">
+              <button id="clearBtn">Xóa ảnh</button>
+              <a href="/download">
+                <button id="editBtn">Chỉnh sửa</button>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const upload = document.getElementById("upload");
+      const previewLeft = document.getElementById("previewLeft");
+      const previewRight = document.getElementById("previewRight");
+      const imageWrapper = document.getElementById("imageWrapper");
+      const actions = document.getElementById("actions");
+      const clearBtn = document.getElementById("clearBtn");
+
+      const kernel = document.getElementById("kernel");
+      const sigma = document.getElementById("sigma");
+      const threshold = document.getElementById("threshold");
+
+      const kernelValue = document.getElementById("kernelValue");
+      const sigmaValue = document.getElementById("sigmaValue");
+      const thresholdValue = document.getElementById("thresholdValue");
+      const menuFilters = document.getElementById("menu_filters");
+
+      let uploadedPath = "";
+
+      // update text slider
+      kernel.addEventListener("input", () => {
+        kernelValue.textContent = kernel.value;
+      });
+      sigma.addEventListener("input", () => {
+        sigmaValue.textContent = sigma.value;
+      });
+      threshold.addEventListener("input", () => {
+        thresholdValue.textContent = threshold.value;
+      });
+
+      // Upload ảnh -> gửi lên server
+      upload.addEventListener("change", async (event) => {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewLeft.src = e.target.result;
+            previewRight.src = e.target.result;
+            imageWrapper.style.display = "flex";
+            actions.style.display = "flex";
+          };
+          reader.readAsDataURL(file);
+
+          const formData = new FormData();
+          formData.append("file", file);
+
+          const res = await fetch("/upload", {
+            method: "POST",
+            body: formData,
+          });
+          const data = await res.json();
+          uploadedPath = data.path;
+        }
+      });
+
+      // Hàm gọi API áp dụng filter
+      async function applyFilter() {
+        if (!uploadedPath) return;
+
+        const filter = menuFilters.value;
+        const res = await fetch("/apply_filter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            image_path: uploadedPath,
+            filter: filter,
+            kernel: kernel.value,
+            sigma: sigma.value,
+            threshold: threshold.value,
+          }),
+        });
+
+        const data = await res.json();
+        if (data.result) {
+          previewRight.src = data.result;
+        }
+      }
+
+      // Gắn sự kiện cho nút "Thay đổi"
+      document.getElementById("changeBtn").addEventListener("click", () => {
+        applyFilter();
+      });
+
+      // Xóa ảnh
+      clearBtn.addEventListener("click", () => {
+        upload.value = "";
+        previewLeft.src = "";
+        previewRight.src = "";
+        imageWrapper.style.display = "none";
+        actions.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

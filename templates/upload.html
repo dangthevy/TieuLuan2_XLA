@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/upload.css" />
+    <title>Upload</title>
+    <style>
+      .container {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+        background-color: rgb(35, 5, 70);
+      }
+
+      .menu {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+        background-color: rgb(38, 7, 72);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="dropdown">
+          <button class="dropdown-btn">Menu</button>
+          <div class="dropdown-content">
+            <a href="/editor">Cải thiện ảnh</a>
+          </div>
+        </div>
+        <p>Nhóm 8</p>
+      </div>
+
+      <!-- Body -->
+      <div class="body">
+        <section class="image-area">
+          <h2>Tải ảnh</h2>
+          <p>Kéo & Thả hoặc chọn ảnh từ máy</p>
+          <input type="file" id="upload" accept="image/*" />
+          <div>
+            <img id="preview" class="image-preview" alt="Ảnh xem trước" />
+          </div>
+          <div class="actions" id="actions" style="display: none">
+            <button id="clearBtn">Xóa ảnh</button>
+            <a href="/editor">
+              <button id="editBtn">Chỉnh sửa</button>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
